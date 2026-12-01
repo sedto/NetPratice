@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300" role="img" aria-label="Cutting 192.168.1.0/24 into four /26 subnets">
+<title>Cutting 192.168.1.0/24 into four /26 subnets</title>
+<defs><marker id="a475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker><marker id="a15803d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d"/></marker><marker id="a1d4ed8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d4ed8"/></marker><marker id="ab45309" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/></marker><marker id="ab91c1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b91c1c"/></marker></defs>
+<rect width="1100" height="300" fill="#ffffff"/>
+<text x="550.0" y="32" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827" xml:space="preserve">Cutting 192.168.1.0/24 into four /26 subnets</text>
+<rect x="30" y="60" width="1040" height="44" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+<text x="550" y="87" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#111827" xml:space="preserve">192.168.1.0/24  —  256 addresses</text>
+<path d="M 157 104 L 157 132" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<rect x="30" y="134" width="254" height="116" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="157.0" y="171.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">192.168.1.0/26</text>
+<text x="157.0" y="189.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">network      .0</text>
+<text x="157.0" y="206.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">hosts        .1 to .62</text>
+<text x="157.0" y="223.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">broadcast    .63</text>
+<path d="M 419 104 L 419 132" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<rect x="292" y="134" width="254" height="116" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+<text x="419.0" y="171.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">192.168.1.64/26</text>
+<text x="419.0" y="189.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">network      .64</text>
+<text x="419.0" y="206.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">hosts        .65 to .126</text>
+<text x="419.0" y="223.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">broadcast    .127</text>
+<path d="M 681 104 L 681 132" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<rect x="554" y="134" width="254" height="116" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+<text x="681.0" y="171.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">192.168.1.128/26</text>
+<text x="681.0" y="189.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">network      .128</text>
+<text x="681.0" y="206.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">hosts        .129 to .190</text>
+<text x="681.0" y="223.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">broadcast    .191</text>
+<path d="M 943 104 L 943 132" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a475569)"/>
+<rect x="816" y="134" width="254" height="116" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+<text x="943.0" y="171.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" xml:space="preserve">192.168.1.192/26</text>
+<text x="943.0" y="189.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">network      .192</text>
+<text x="943.0" y="206.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">hosts        .193 to .254</text>
+<text x="943.0" y="223.5" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#111827" xml:space="preserve">broadcast    .255</text>
+<text x="550" y="282" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" xml:space="preserve">64 addresses each, 62 usable: the first one names the network, the last one is the broadcast.</text>
+</svg>

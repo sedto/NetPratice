@@ -1,6 +1,37 @@
-# Computer Networking Fundamentals
+# NetPractice
 
-A comprehensive guide to networking concepts, from basic connectivity to advanced routing and subnetting.
+*42 Lausanne project: ten broken networks to repair. These are the notes I wrote while solving them.*
+
+![Laptops, a switch, a router and the Internet](docs/hero.jpg)
+
+## In short
+
+**The project.** Each level shows a network diagram where some hosts can't talk to each other. You fix IP addresses, subnet masks and routes until every goal is reached.
+
+**What I did.** I solved the ten levels. My exported configurations are in `level1.json` to `level10.json`.
+
+**What I learned.**
+
+| Topic | The key point |
+|---|---|
+| IP address and mask | the mask decides which part names the network and which part names the host |
+| Same network | two directly linked interfaces need the same network part and different addresses |
+| Switch or router | a switch connects devices inside one network, a router connects networks |
+| Subnetting | ranges on different links of a router must not overlap |
+| Routes | the packet needs a way there, and the answer needs a way back |
+
+---
+
+## How I solve a level
+
+1. **Start from what is fixed.** The values you can't edit decide all the others.
+2. **Look at one link at a time.** Both ends use the same mask and fall in the same range.
+3. **Compute the range**: network address, first host, last host, broadcast. Never give the first or the last one to a host.
+4. **Check for overlaps** between the different links of each router.
+5. **Add the routes.** A host's default gateway is the router's address *on the same link*.
+6. **Check the way back** from the destination to the source.
+
+![A packet crossing two routers, and the routes it needs](docs/routing.svg)
 
 ---
 
@@ -43,10 +74,10 @@ Networks operate using:
 ## Network Devices
 
 ### MAC Address
-A **MAC (Media Access Control) address** is a unique hardware identifier permanently assigned to each network interface. It cannot be changed and uniquely identifies a device at the data link layer.
+A **MAC (Media Access Control) address** is a unique hardware identifier assigned to each network interface by its manufacturer. It identifies the interface at the data link layer. Software can override it.
 
 ### IP Address
-An **IP address** is a logical address assigned to a device to identify it on a network and determine its global location. IP addresses can be assigned:
+An **IP address** is a logical address assigned to a device to identify it on a network and to route packets to it. IP addresses can be assigned:
 - **Dynamically**: via DHCP (Dynamic Host Configuration Protocol)
 - **Statically**: manually configured
 
@@ -70,7 +101,7 @@ A **router** interconnects two or more networks (LANs) and routes traffic betwee
 **Example configuration:**
 - **Port 1 (WAN)**: Connection to Internet/ISP
 - **Ports 2-4 (LAN)**: Wired connections to local devices
-- **WiFi interface**: Wireless connections (typically supports ~30 devices per interface)
+- **WiFi interface**: Wireless connections
 
 ---
 
@@ -119,6 +150,10 @@ An IPv4 address contains **32 bits** divided into four octets (8 bits each), sep
          ↑                      ↑
     Network portion (26 bits)   Host portion (6 bits)
 ```
+
+### The quick method
+
+The **block size** is `256 - last non-255 byte of the mask`. For `/26` (`.192`) it is 64, so the networks start at 0, 64, 128 and 192.
 
 ### Subnet Mask Reference Table
 
@@ -180,7 +215,7 @@ Given one device has IP `192.168.67.221`, what IPs can the other 3 devices have?
 | `169.254.0.0` - `169.254.255.255` | Link-local/APIPA auto-configuration | Automatic private IP |
 | `224.0.0.0` - `239.255.255.255` | Multicast (Class D) | Group communication |
 | `240.0.0.0` - `255.255.255.255` | Experimental (Class E) | Research/reserved |
-| `0.0.0.0/0` | Default route | All networks |
+| `0.0.0.0/0` | Default route (a routing notation, not an address range) | All networks |
 | `255.255.255.255` | Limited broadcast address | Local network broadcast |
 
 ---
@@ -191,25 +226,27 @@ Given one device has IP `192.168.67.221`, what IPs can the other 3 devices have?
 
 ### Example: Dividing `192.168.1.0/24` into Four /26 Subnets
 
+![One /24 network cut into four /26 subnets](docs/subnetting.svg)
+
 ```
 Original network: 192.168.1.0/24 (256 addresses)
 
-Subnet A: 192.168.1.0/26   → Infrastructure A
+Subnet A: 192.168.1.0/26
   - Network:     192.168.1.0
   - Usable IPs:  192.168.1.1   to 192.168.1.62
   - Broadcast:   192.168.1.63
 
-Subnet B: 192.168.1.64/26  → Infrastructure B
+Subnet B: 192.168.1.64/26
   - Network:     192.168.1.64
   - Usable IPs:  192.168.1.65  to 192.168.1.126
   - Broadcast:   192.168.1.127
 
-Subnet C: 192.168.1.128/26 → Infrastructure C
+Subnet C: 192.168.1.128/26
   - Network:     192.168.1.128
   - Usable IPs:  192.168.1.129 to 192.168.1.190
   - Broadcast:   192.168.1.191
 
-Subnet D: 192.168.1.192/26 → Connections
+Subnet D: 192.168.1.192/26
   - Network:     192.168.1.192
   - Usable IPs:  192.168.1.193 to 192.168.1.254
   - Broadcast:   192.168.1.255
@@ -235,6 +272,8 @@ A **default route** (also called a gateway of last resort) is the path a packet 
 2. Routing table is checked for matching routes
 3. If no specific match is found → packet is sent to the default gateway
 4. Gateway forwards packet toward the destination
+
+When several routes match, the **most specific** one (the longest prefix) wins. That is why the default route is only used as a last resort.
 
 ### Example
 
@@ -263,22 +302,21 @@ A **packet** is a formatted unit of data that travels across a network.
 
 ### Packet Structure
 
+An IP packet travels inside a frame of the local link (Ethernet for example):
+
 ```
-┌──────────────────────────────────────────┐
-│           HEADER                         │
-│  - Source IP address                     │
-│  - Destination IP address                │
-│  - Protocol (TCP/UDP/ICMP)               │
-│  - TTL (Time To Live)                    │
-│  - Checksum                              │
-├──────────────────────────────────────────┤
-│           PAYLOAD (DATA)                 │
-│  - Actual content being transmitted      │
-├──────────────────────────────────────────┤
-│           TRAILER                        │
-│  - Error checking (CRC/FCS)              │
-└──────────────────────────────────────────┘
+┌─────────────── Ethernet frame ───────────────────────┐
+│ Frame header: source and destination MAC addresses   │
+│  ┌──────────── IP packet ─────────────────────────┐  │
+│  │ HEADER: source IP, destination IP,             │  │
+│  │         protocol (TCP/UDP/ICMP), TTL, checksum │  │
+│  │ PAYLOAD: the data being transmitted            │  │
+│  └────────────────────────────────────────────────┘  │
+│ Trailer: error check (FCS)                           │
+└──────────────────────────────────────────────────────┘
 ```
+
+At each router, the frame is replaced for the next link, while the IP addresses stay the same (without NAT).
 
 ### Typical Journey
 
@@ -312,7 +350,7 @@ Computer B (192.168.1.20)
 2. **Reliable Transmission**:
    - Acknowledgment of received packets
    - Automatic retransmission of lost packets
-   - Error detection and correction
+   - Error detection (damaged segments are sent again)
 
 3. **Ordered Delivery**:
    - Sequence numbers ensure data arrives in order
@@ -459,21 +497,6 @@ Aggregated as:
 
 ---
 
-## Summary
-
-This guide covers the fundamental concepts of computer networking:
-
-- **Networks** connect devices for communication
-- **Switches** create LANs, **routers** connect networks
-- **IP addresses** identify devices, **subnet masks** define network boundaries
-- **Subnetting** divides networks for better management
-- **TCP** ensures reliable data transmission
-- **CIDR** provides flexible IP address allocation
-
-Understanding these concepts is essential for network configuration, troubleshooting, and optimization.
-
----
-
 ## Additional Resources
 
 - [RFC 791 - Internet Protocol](https://tools.ietf.org/html/rfc791)
@@ -484,5 +507,4 @@ Understanding these concepts is essential for network configuration, troubleshoo
 
 ---
 
-**Author**: [Sedto]  
-**Last Updated**: October 2025
+*My other 42 projects: [Minishell](https://github.com/sedto/Minishell) · [Philosophers](https://github.com/sedto/Philo) · [Push Swap](https://github.com/sedto/PushSwap) · [So Long](https://github.com/sedto/So_Long) · [C++98 modules](https://github.com/sedto/CPP-98)*
